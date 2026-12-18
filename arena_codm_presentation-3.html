@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>ARENA | رقابت‌های کالاف دیوتی موبایل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#253149;--text:#f4f7ff;--muted:#9aa8bf;--cyan:#31d6d0;--gold:#ffbf55;--red:#ff637d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#1a3551 0,transparent 36%),linear-gradient(180deg,#0b1020 0%,var(--bg) 42%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+button{font:inherit;cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{height:76px;border-bottom:1px solid #ffffff12;background:#090d18dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:1px}.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#2474a8);display:grid;place-items:center;color:#07121d;font-weight:900}
+nav{display:flex;gap:24px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--cyan)}
+.btn{border:0;border-radius:10px;padding:10px 17px;font-weight:800}.primary{background:var(--cyan);color:#06151a}.ghost{background:#ffffff0b;color:var(--text);border:1px solid var(--line)}
+.hero{padding:55px 0 35px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:2;max-width:570px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.heroart{min-height:290px;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(145deg,#172e47,#0e1728 65%);position:relative;overflow:hidden;display:grid;place-items:center}.heroart:before,.heroart:after{content:"";position:absolute;border:1px solid #31d6d044;border-radius:50%;width:270px;height:270px}.heroart:after{width:360px;height:360px}.cross{font-size:118px;font-weight:900;font-style:italic;letter-spacing:-12px;color:var(--cyan);text-shadow:0 0 42px #31d6d077;z-index:1;transform:skew(-9deg)}.artlabel{position:absolute;bottom:22px;font-size:12px;letter-spacing:4px;color:#a8bed2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 40px}.stat,.card{background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat strong{font-size:24px;display:block}.stat small{color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px}.sectionhead h2{margin:0;font-size:22px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:18px;transition:transform .18s ease,border-color .18s ease}.card:hover{transform:translateY(-3px);border-color:#31d6d066}.tag{display:inline-block;padding:4px 9px;border-radius:7px;background:#31d6d018;color:var(--cyan);font-size:11px;font-weight:800}.tag.gold{background:#ffbf5518;color:var(--gold)}.card h3{margin:12px 0 8px;font-size:18px}.muted{color:var(--muted);font-size:13px}.meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:var(--muted);font-size:12px}.card .btn{width:100%;margin-top:15px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 55px}.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.rank{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#ffffff10;margin-left:9px;color:var(--gold);font-weight:800}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:18px}.modal.show{display:grid}.dialog{width:min(440px,100%);background:#121c2c;border:1px solid var(--line);border-radius:18px;padding:23px}.dialog h3{margin-top:0}.dialog p{color:var(--muted);line-height:1.9;font-size:14px}.close{float:left;background:none;border:0;color:white;font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8fffb;color:#06201e;padding:12px 18px;border-radius:10px;font-weight:800;display:none;z-index:20;box-shadow:0 8px 30px #0008}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:35px}.heroart{min-height:210px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.wrap{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="brandmark">A</div> ARENA <span style="color:var(--cyan);font-size:11px">CODM</span></div>
+ <nav><a href="#tournaments">مسابقات</a><a href="#leaderboard">رده‌بندی</a><a href="#teams">تیم‌ها</a><a href="#about">درباره ما</a></nav>
+ <button class="btn ghost" onclick="showModal('ورود به حساب','بخش حساب کاربری در این پیش‌نمایش غیرفعال است. در نسخه عملیاتی، ورود امن و مدیریت پروفایل فعال خواهد شد.')">ورود / ثبت‌نام</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">مرکز رقابت‌های کامیونیتی کالاف دیوتی موبایل</div><h1>رقابتت را<br><span>جدی‌تر شروع کن.</span></h1>
+ <p>مسابقات را دنبال کن، با دوستانت تیم بساز و برای رسیدن به رتبه‌های بالاتر رقابت کن. همه‌چیز برای بازیکنان و برگزارکنندگان، در یک محیط منظم.</p>
+ <div class="actions"><button class="btn primary" onclick="document.querySelector('#tournaments').scrollIntoView({behavior:'smooth'})">مشاهده مسابقات</button><button class="btn ghost" onclick="showModal('ساخت تیم','در نسخه کامل، کاپیتان می‌تواند تیم بسازد، بازیکنان را دعوت کند و ترکیب تیم را مدیریت کند.')">ساخت تیم</button></div>
+ </div>
+ <div class="heroart"><div class="cross">A<span style="font-size:30px;vertical-align:top;color:#f4f7ff">/</span></div><div class="artlabel">CALL OF DUTY MOBILE  /  COMPETITIVE HUB</div></div>
+</section>
+<section class="stats">
+ <div class="stat"><strong>۱۲۸</strong><small>بازیکن عضو</small></div><div class="stat"><strong>۲۴</strong><small>تیم ساخته‌شده</small></div><div class="stat"><strong>۰۸</strong><small>مسابقه فعال</small></div><div class="stat"><strong>۳۵M</strong><small>جایزه فرضی (تومان)</small></div>
+</section>
+<section id="tournaments">
+ <div class="sectionhead"><div><h2>مسابقات پیش‌رو</h2><p>برای رقابت بعدی آماده‌ای؟</p></div><span class="tag">رویدادهای فعال</span></div>
+ <div class="grid">
+  <article class="card"><span class="tag">در حال ثبت‌نام</span><h3>جمعه‌های رقابتی</h3><div class="muted">حالت تیمی · ۵ در برابر ۵</div><div class="meta"><span>ظرفیت: ۸ تیم</span><span>ورودی: رایگان</span></div><button class="btn primary" onclick="join('جمعه‌های رقابتی')">درخواست شرکت</button></article>
+  <article class="card"><span class="tag gold">به‌زودی</span><h3>ARENA CUP #01</h3><div class="muted">حذفی · تیمی</div><div class="meta"><span>ظرفیت: ۱۶ تیم</span><span>جایزه: اعلام می‌شود</span></div><button class="btn ghost" onclick="showModal('ARENA CUP #01','ثبت‌نام این رقابت هنوز باز نشده است. در نسخه اصلی، زمان‌بندی و قوانین کامل نمایش داده می‌شود.')">جزئیات مسابقه</button></article>
+  <article class="card"><span class="tag">در حال ثبت‌نام</span><h3>نبرد تک‌نفره</h3><div class="muted">انفرادی · رقابت آزاد</div><div class="meta"><span>ظرفیت: ۳۲ نفر</span><span>ورودی: رایگان</span></div><button class="btn primary" onclick="join('نبرد تک‌نفره')">درخواست شرکت</button></article>
+ </div>
+</section>
+<div class="lower">
+ <section class="card" id="leaderboard"><div class="sectionhead" style="margin-top:0"><div><h2>برترین بازیکنان</h2><p>بر اساس امتیاز مسابقات</p></div></div>
+  <div class="row"><span><i class="rank">۱</i>ShadowX</span><b>۲٬۴۸۰ امتیاز</b></div><div class="row"><span><i class="rank">۲</i>Ghost_77</span><b>۲٬۲۱۰ امتیاز</b></div><div class="row"><span><i class="rank">۳</i>Arctic</span><b>۱٬۹۸۰ امتیاز</b></div><div class="row"><span><i class="rank">۴</i>Reaper</span><b>۱٬۷۶۰ امتیاز</b></div>
+ </section>
+ <section class="card" id="teams"><div class="sectionhead" style="margin-top:0"><div><h2>تیم‌های برتر</h2><p>تیم‌های فعال کامیونیتی</p></div></div>
+  <div class="row"><span>⚡ VORTEX</span><span class="muted">۱۲ برد</span></div><div class="row"><span>🛡 NIGHT RAID</span><span class="muted">۱۰ برد</span></div><div class="row"><span>🔥 IRON WOLVES</span><span class="muted">۹ برد</span></div><div class="row"><span>🎯 ZERO POINT</span><span class="muted">۸ برد</span></div>
+ </section>
+</div>
+<section class="card" id="about" style="margin-bottom:35px;text-align:center;padding:25px"><h2>رقابت، فراتر از بازی</h2><p class="muted">مسابقات، تیم‌ها و بازیکنان در یک فضای رقابتی و متمرکز.</p><button class="btn primary" onclick="showModal('نسخه نمایشی ARENA','این پیش‌نمایش برای بررسی ساختار و تجربه کاربری است. آمار و رویدادها نمونه‌اند و ثبت‌نام‌ها هنوز به سامانه مرکزی متصل نیستند.')">درباره این نسخه</button></section>
+</main>
+<footer><div class="wrap">ARENA  /  CALL OF DUTY MOBILE COMMUNITY</div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h3 id="mt"></h3><p id="mp"></p><button class="btn primary" onclick="closeModal()">متوجه شدم</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function showModal(t,p){document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function join(name){showModal('درخواست ثبت شد',`درخواست شما برای «${name}» در این پیش‌نمایش شبیه‌سازی شد. ثبت نهایی پس از راه‌اندازی سامانه انجام می‌شود.`)}
+</script>
+</body></html>
